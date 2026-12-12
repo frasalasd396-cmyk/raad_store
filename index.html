@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>رعد ستور | RAAD STORE - متجر رقمي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --white: #ffffff;
+      --navy: #0b132b;
+      --primary: #1d4ed8;
+      --cyan: #06b6d4;
+      --fire: #ff4d00;
+      --fire2: #ffae00;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 6px 18px rgba(11, 19, 43, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .icon-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      font-size: 1.15rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--primary), var(--fire));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .curr-btn {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bal-pill {
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    /* Digital Store Banner & Fire Slider */
+    .store-intro {
+      background: var(--white);
+      padding: 12px 14px 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .store-intro h1 {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .store-intro p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .fire-slider {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 16px 14px;
+      color: #fff;
+      background: linear-gradient(135deg, #1a0500, #7c1d00, #d9480f, #0b132b);
+      background-size: 250% 250%;
+      animation: fireFlow 6s ease infinite;
+      box-shadow: 0 8px 24px rgba(255, 77, 0, 0.3);
+      border: 1px solid rgba(255, 174, 0, 0.5);
+    }
+
+    @keyframes fireFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .fire-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(90deg, var(--fire), var(--fire2));
+      color: #000;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      animation: pulseFire 1.4s infinite alternate;
+    }
+
+    @keyframes pulseFire {
+      from { transform: scale(1); box-shadow: 0 0 8px rgba(255, 174, 0, 0.5); }
+      to { transform: scale(1.04); box-shadow: 0 0 18px rgba(255, 77, 0, 0.9); }
+    }
+
+    .slide-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .slide-sub {
+      font-size: 0.82rem;
+      opacity: 0.95;
+      margin-bottom: 10px;
+    }
+
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 10px;
+      background: var(--fire2);
+    }
+
+    /* Trust Strip & Marquee */
+    .trust-bar {
+      background: #f8fafc;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .marquee {
+      background: linear-gradient(90deg, #0b132b, #b91c1c, #0b132b);
+      color: #fff;
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .marquee span {
+      display: inline-block;
+      animation: moveMarquee 18s linear infinite;
+    }
+
+    @keyframes moveMarquee {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Search */
+    .search-box-wrap {
+      padding: 10px 14px 4px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 38px 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 0.88rem;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .page-section {
+      display: none;
+      padding: 12px 14px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .sec-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 10px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 3-Column Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .dept-card {
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      color: #fff;
+      border-radius: 15px;
+      padding: 12px 7px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .dept-card:active {
+      transform: scale(0.96);
+    }
+
+    .dual-icons {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .app-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    }
+
+    .dept-card h4 {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #f8fafc;
+    }
+
+    /* Panels & Forms */
+    .panel {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .wallet-box {
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .wallet-box .bal-num {
+      font-size: 1.9rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .sham-box {
+      background: #f8fafc;
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .sham-code {
+      display: block;
+      font-family: monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin: 6px 0;
+      word-break: break-all;
+      color: var(--navy);
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-dark { background: var(--navy); color: #fff; }
+    .btn-google { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; margin-bottom: 10px; }
+    .btn-sm { width: auto; padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 9px;
+      background: #f8fafc;
+      font-size: 0.84rem;
+    }
+
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .b-wait { background: var(--warning); }
+    .b-done { background: var(--success); }
+    .b-rej { background: var(--danger); }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 43, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal.open { display: flex; }
+
+    .sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      position: relative;
+    }
+
+    .sheet-close {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .pkg-box {
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 9px;
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+    }
+
+    .pkg-box.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .pkg-box strong { display: block; font-size: 0.84rem; }
+    .pkg-box span { color: var(--primary); font-weight: 900; font-size: 0.82rem; }
+
+    /* Drawer & Admin */
+    .drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 600;
+    }
+    .drawer.open { display: block; }
+    .drawer-panel {
+      width: 265px;
+      height: 100%;
+      background: var(--white);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--navy);
+      border: none;
+      width: 100%;
+      text-align: right;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+    .admin-tab {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .admin-tab.active { background: var(--navy); color: #fff; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 80px;
+      left: 15px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      box-shadow: 0 5px 15px rgba(37, 211, 102, 0.45);
+      text-decoration: none;
+      z-index: 95;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 0 9px;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nav-btn i { font-size: 1.15rem; }
+    .nav-btn.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-right">
+      <button class="icon-btn" onclick="toggleDrawer(true)"><i class="fas fa-bars"></i></button>
+      <div class="brand-logo"><i class="fas fa-bolt"></i> رعد ستور</div>
+    </div>
+    <div class="top-left">
+      <button class="curr-btn" id="currBtn" onclick="toggleCurrency()">$ USD</button>
+      <div class="bal-pill" onclick="switchTab('wallet')">
+        <i class="fas fa-wallet"></i>
+        <span id="headerBal">0.00 $</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Digital Store Heading + Fire Slider -->
+  <div id="topStoreBlock">
+    <div class="store-intro">
+      <h1>رعد ستور - متجر رقمي لشحن الألعاب والبطاقات</h1>
+      <p>تنفيذ فوري • أسعار بالدولار أو الليرة • محفظة آمنة</p>
+
+      <div class="fire-slider" onclick="switchTab('home')">
+        <div class="fire-badge"><i class="fas fa-fire"></i> عروض نارية مشتعلة</div>
+        <div class="slide-title" id="slideTitle">🔥 شحن شدات ببجي UC وفري فاير فوري</div>
+        <div class="slide-sub" id="slideSub">أسرع تنفيذ بالآيدي + الدفع بالمحفظة أو شام كاش</div>
+        <div class="slide-dots">
+          <span class="dot active" onclick="event.stopPropagation(); setSlide(0)"></span>
+          <span class="dot" onclick="event.stopPropagation(); setSlide(1)"></span>
+          <span class="dot" onclick="event.stopPropagation(); setSlide(2)"></span>
+          <span class="dot" onclick="event.stopPropagation(); setSlide(3)"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-bar">
+      <span>🛡️ ثقة</span>
+      <span>•</span>
+      <span>⚡ سرعة</span>
+      <span>•</span>
+      <span>🔒 أمان</span>
+    </div>
+
+    <div class="marquee">
+      <span>🔥 رعد ستور — متجر رقمي متكامل • شحن ببجي وفري فاير وألعاب كرة القدم وتيك توك • اشتراكات AI وتوثيق الحسابات وتلفزيون TV 🔥</span>
+    </div>
+
+    <div class="search-box-wrap">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="ابحث عن قسم أو خدمة (ببجي، كرة قدم، تيك توك، AI، توثيق...)" oninput="renderDepartments()">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. HOME TAB -->
+  <section id="tab-home" class="page-section active">
+    <div class="sec-title"><i class="fas fa-th-large" style="color:var(--primary);"></i> أقسام المتجر الرقمي</div>
+    <div class="grid-3" id="departmentsGrid"></div>
+  </section>
+
+  <!-- 2. ORDERS TAB -->
+  <section id="tab-orders" class="page-section">
+    <div class="sec-title"><i class="fas fa-shopping-bag"></i> طلباتي</div>
+    <div id="myOrdersList"></div>
+  </section>
+
+  <!-- 3. WALLET TAB -->
+  <section id="tab-wallet" class="page-section">
+    <div class="wallet-box">
+      <div style="font-size:0.84rem; opacity:0.9;">رصيد المحفظة الداخلية</div>
+      <div class="bal-num" id="walletBalMain">0.00 $</div>
+      <div style="font-size:0.78rem; opacity:0.85;" id="walletBalSyp">0 ل.س</div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:0.95rem; margin-bottom:8px;">تعبئة المحفظة عبر شام كاش</h3>
+      <div class="sham-box">
+        <div style="font-size:0.78rem; font-weight:800; color:var(--primary);">عنوان محفظة شام كاش (ShamCash)</div>
+        <span class="sham-code" id="shamCodeText">a0bc45e604a64856d6f66ab29f227b3e</span>
+        <button class="btn btn-dark btn-sm" style="margin:0 auto;" onclick="copySham()"><i class="fas fa-copy"></i> نسخ العنوان</button>
+      </div>
+      <div class="form-group">
+        <label>المبلغ المحوّل ($):</label>
+        <input type="number" id="depAmt" placeholder="مثال: 10">
+      </div>
+      <div class="form-group">
+        <label>رقم التحويل / اسم المرسل:</label>
+        <input type="text" id="depRef" placeholder="أدخل رقم العملية...">
+      </div>
+      <button class="btn btn-primary" onclick="addDepositRequest()">إرسال طلب تعبئة المحفظة</button>
+    </div>
+
+    <div class="sec-title">سجل تعبئة الرصيد</div>
+    <div id="myDepositsList"></div>
+  </section>
+
+  <!-- 4. PROTECTION & TRUST TAB -->
+  <section id="tab-protection" class="page-section">
+    <div class="panel" style="border-top: 4px solid var(--success);">
+      <h3 style="color:var(--navy); margin-bottom:8px;"><i class="fas fa-shield-alt" style="color:var(--success);"></i> الحماية والثقة في رعد ستور</h3>
+      <p style="font-size:0.86rem; color:var(--muted); line-height:1.7; margin-bottom:12px;">
+        نحن نمنحك الثقة الكاملة في كل عملية شحن؛ حيث تتم جميع الطلبات عبر معرفات رسمية أو قنوات آمنة مع توثيق كامل لحالة طلبك وسجل رصيدك داخل المتجر.
+      </p>
+      <div class="list-item"><b>✅ شحن رسمي وآمن:</b> عدم طلب كلمات مرور الألعاب الحساسة، والاكتفاء بالـ ID أو البريد المخصص للشحن.</div>
+      <div class="list-item"><b>✅ حماية الحسابات والمحفظة:</b> تسجيل دخول محمي بكلمة سر أو حساب Google مع متابعة فورية من الإدارة.</div>
+      <div class="list-item"><b>✅ دعم مباشر ومستمر:</b> تواصل فوري عبر الواتساب لأي استفسار أو تأكيد حوالة شام كاش.</div>
+    </div>
+  </section>
+
+  <!-- 5. ACCOUNT TAB -->
+  <section id="tab-account" class="page-section">
+    <div id="authCard" class="panel">
+      <h3 style="text-align:center; margin-bottom:12px;">تسجيل الدخول / إنشاء حساب</h3>
+      <button class="btn btn-google" onclick="loginGoogle()">
+        <i class="fab fa-google" style="color:#ea4335;"></i> المتابعة بحساب Google
+      </button>
+      <div style="text-align:center; font-size:0.78rem; color:var(--muted); margin:8px 0;">— أو بالبريد الإلكتروني وكلمة السر —</div>
+      <div class="form-group" id="regNameBox" style="display:none;">
+        <label>الاسم:</label>
+        <input type="text" id="regName" placeholder="اسمك الكامل">
+      </div>
+      <div class="form-group" id="regPhoneBox" style="display:none;">
+        <label>رقم الواتساب:</label>
+        <input type="text" id="regPhone" placeholder="+963...">
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني:</label>
+        <input type="email" id="authEmail" placeholder="name@gmail.com">
+      </div>
+      <div class="form-group">
+        <label>كلمة السر:</label>
+        <input type="password" id="authPass" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary" id="authBtn" onclick="submitAuth()">تسجيل الدخول</button>
+      <p style="text-align:center; margin-top:10px; font-size:0.82rem;">
+        <a href="javascript:void(0)" id="authSwitchLink" onclick="toggleAuthMode()" style="color:var(--primary); font-weight:800;">إنشاء حساب جديد</a>
+      </p>
+    </div>
+
+    <div id="profCard" class="panel" style="display:none;">
+      <h3 id="pName" style="margin-bottom:4px;"></h3>
+      <p id="pEmail" style="font-size:0.84rem; color:var(--muted);"></p>
+      <p id="pPhone" style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;"></p>
+      <button class="btn btn-dark" id="adminPanelBtn" style="display:none; margin-bottom:8px;" onclick="switchTab('admin')">
+        <i class="fas fa-crown"></i> لوحة الإدارة الكاملة
+      </button>
+      <button class="btn btn-danger" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+    </div>
+  </section>
+
+  <!-- 6. ADMIN TAB -->
+  <section id="tab-admin" class="page-section">
+    <div class="sec-title"><i class="fas fa-crown" style="color:var(--warning);"></i> لوحة إدارة رعد ستور</div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="openAdminTab('users', this)">الحسابات</button>
+      <button class="admin-tab" onclick="openAdminTab('orders', this)">الطلبات</button>
+      <button class="admin-tab" onclick="openAdminTab('deposits', this)">المحفظة</button>
+      <button class="admin-tab" onclick="openAdminTab('settings', this)">الإعدادات</button>
+    </div>
+    <div id="adm-users"></div>
+    <div id="adm-orders" style="display:none;"></div>
+    <div id="adm-deposits" style="display:none;"></div>
+    <div id="adm-settings" class="panel" style="display:none;">
+      <div class="form-group">
+        <label>سعر صرف الدولار (ل.س):</label>
+        <input type="number" id="cfgRate">
+      </div>
+      <div class="form-group">
+        <label>رقم الواتساب (بدون +):</label>
+        <input type="text" id="cfgWa">
+      </div>
+      <div class="form-group">
+        <label>محفظة شام كاش:</label>
+        <input type="text" id="cfgSham">
+      </div>
+      <button class="btn btn-primary" onclick="saveCfg()">حفظ الإعدادات</button>
+    </div>
+  </section>
+
+  <!-- ORDER SHEET MODAL -->
+  <div class="modal" id="orderModal">
+    <div class="sheet">
+      <button class="sheet-close" onclick="closeModal()">✕</button>
+      <h3 id="mTitle" style="color:var(--navy); margin-bottom:4px;"></h3>
+      <p id="mSub" style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;"></p>
+
+      <div class="form-group">
+        <label>اختر الخدمة / المنصة:</label>
+        <select id="mServiceSelect" onchange="onServiceChange()"></select>
+      </div>
+
+      <div class="pkg-grid" id="mPkgGrid"></div>
+
+      <div class="form-group">
+        <label id="mIdLabel">معرف الشحن / ID:</label>
+        <input type="text" id="mPlayerId" placeholder="أدخل الآيدي أو الحساب...">
+      </div>
+
+      <div class="form-group">
+        <label>طريقة الدفع:</label>
+        <select id="mPayMethod">
+          <option value="wallet">المحفظة الداخلية</option>
+          <option value="shamcash">شام كاش</option>
+        </select>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn btn-primary" onclick="createOrder('site')"><i class="fas fa-globe"></i> طلب على الموقع</button>
+        <button class="btn btn-wa" onclick="createOrder('wa')"><i class="fab fa-whatsapp"></i> طلب على واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER -->
+  <div class="drawer" id="drawer" onclick="if(event.target===this) toggleDrawer(false)">
+    <div class="drawer-panel">
+      <h3 style="color:var(--primary); margin-bottom:6px;"><i class="fas fa-bolt"></i> رعد ستور</h3>
+      <button class="drawer-btn" onclick="toggleDrawer(false); switchTab('home')"><i class="fas fa-home"></i> الرئيسية</button>
+      <button class="drawer-btn" onclick="toggleDrawer(false); switchTab('orders')"><i class="fas fa-shopping-bag"></i> طلباتي</button>
+      <button class="drawer-btn" onclick="toggleDrawer(false); switchTab('wallet')"><i class="fas fa-wallet"></i> المحفظة</button>
+      <button class="drawer-btn" onclick="toggleDrawer(false); switchTab('protection')"><i class="fas fa-shield-alt"></i> الحماية والثقة</button>
+      <button class="drawer-btn" onclick="toggleDrawer(false); switchTab('account')"><i class="fas fa-user"></i> حسابي</button>
+      <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;">
+      <button class="drawer-btn" style="color:var(--danger);" onclick="toggleDrawer(false); openAdminPrompt()"><i class="fas fa-crown"></i> لوحة الإدارة (123456)</button>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/966536196472" id="waFloat" target="_blank" class="wa-float"><i class="fab fa-whatsapp"></i></a>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><i class="fas fa-home"></i><span>الرئيسية</span></button>
+    <button class="nav-btn" id="nav-orders" onclick="switchTab('orders')"><i class="fas fa-shopping-cart"></i><span>الطلبات</span></button>
+    <button class="nav-btn" id="nav-wallet" onclick="switchTab('wallet')"><i class="fas fa-wallet"></i><span>المحفظة</span></button>
+    <button class="nav-btn" id="nav-protection" onclick="switchTab('protection')"><i class="fas fa-shield-alt"></i><span>الحماية</span></button>
+    <button class="nav-btn" id="nav-account" onclick="switchTab('account')"><i class="fas fa-user"></i><span>حسابي</span></button>
+  </nav>
+
+  <!-- Firebase SDK (اختياري لربط جوجل السحابي الحقيقي) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = { apiKey: "", authDomain: "", projectId: "", appId: "" };
+    let fbEnabled = false, fbAuth = null;
+    if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+      firebase.initializeApp(firebaseConfig);
+      fbAuth = firebase.auth();
+      fbEnabled = true;
+    }
+
+    const DEF_CFG = { rate: 13500, whatsapp: "966536196472", shamcash: "a0bc45e604a64856d6f66ab29f227b3e" };
+    let cfg = JSON.parse(localStorage.getItem("raad_v3_cfg")) || DEF_CFG;
+    let users = JSON.parse(localStorage.getItem("raad_v3_users")) || [
+      { id: "admin", name: "مدير رعد ستور", email: "admin@raad.com", phone: "+966536196472", pass: "123456", balance: 100, role: "admin", provider: "email" }
+    ];
+    let orders = JSON.parse(localStorage.getItem("raad_v3_orders")) || [];
+    let deposits = JSON.parse(localStorage.getItem("raad_v3_deposits")) || [];
+    let curUserId = localStorage.getItem("raad_v3_user") || null;
+
+    let currency = "USD";
+    let isReg = false;
+    let curDept = null;
+    let curService = null;
+    let curPkg = null;
+
+    // Fire Slider Items
+    const slides = [
+      { title: "🔥 شحن شدات ببجي UC وفري فاير فوري", sub: "أقوى الباقات بالآيدي + تنفيذ سريع ودعم متواصل" },
+      { title: "⚽ ألعاب كرة القدم وتيك توك بأفضل الأسعار", sub: "شحن FC Mobile و eFootball وعملات تيك توك فوراً" },
+      { title: "🤖 اشتراكات AI وتوثيق الحسابات وتلفزيون TV", sub: "ChatGPT و Gemini وتوثيق المنصات ونتفليكس وشاهد" },
+      { title: "🛡️ محفظة داخلية وشام كاش وأمان كامل", sub: "اشحن رصيدك أو اطلب مباشرة عبر الموقع والواتساب" }
+    ];
+    let slideIdx = 0;
+
+    function setSlide(i) {
+      slideIdx = i;
+      document.getElementById("slideTitle").textContent = slides[i].title;
+      document.getElementById("slideSub").textContent = slides[i].sub;
+      document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
+    }
+    setInterval(() => setSlide((slideIdx + 1) % slides.length), 3500);
+
+    // Departments with exact app icons & separation requested
+    const departments = [
+      {
+        id: "pubg",
+        name: "ببجي موبايل",
+        icons: [
+          { cls: "fas fa-crosshairs", bg: "#f59e0b" },
+          { cls: "fas fa-fire", bg: "#ea580c" }
+        ],
+        services: [
+          {
+            name: "شدات ببجي موبايل (PUBG UC)",
+            idLabel: "Player ID الخاص بببجي",
+            pkgs: [{ name: "60 UC", usd: 1 }, { name: "325 UC", usd: 5 }, { name: "660 UC", usd: 10 }, { name: "1800 UC", usd: 25 }]
+          }
+        ]
+      },
+      {
+        id: "freefire",
+        name: "فري فاير",
+        icons: [
+          { cls: "fas fa-fire-alt", bg: "#ef4444" },
+          { cls: "fas fa-gem", bg: "#2563eb" }
+        ],
+        services: [
+          {
+            name: "جواهر فري فاير (Free Fire)",
+            idLabel: "Player ID الخاص بفري فاير",
+            pkgs: [{ name: "110 جوهرة", usd: 1.1 }, { name: "231 جوهرة", usd: 2.2 }, { name: "583 جوهرة", usd: 5.5 }, { name: "1188 جوهرة", usd: 11 }]
+          }
+        ]
+      },
+      {
+        id: "football",
+        name: "ألعاب كرة القدم",
+        icons: [
+          { cls: "fas fa-futbol", bg: "#16a34a" },
+          { cls: "fas fa-trophy", bg: "#ca8a04" }
+        ],
+        services: [
+          {
+            name: "FC Mobile (فيفا موبايل)",
+            idLabel: "User ID حساب FC Mobile",
+            pkgs: [{ name: "100 FC Points", usd: 1.2 }, { name: "520 FC Points", usd: 5.5 }, { name: "1070 FC Points", usd: 10.5 }, { name: "2200 FC Points", usd: 21 }]
+          },
+          {
+            name: "eFootball (بيس)",
+            idLabel: "Konami ID / البريد المرتبط",
+            pkgs: [{ name: "130 Coins", usd: 1.5 }, { name: "550 Coins", usd: 5.5 }, { name: "1040 Coins", usd: 10 }, { name: "2130 Coins", usd: 20 }]
+          }
+        ]
+      },
+      {
+        id: "tiktok",
+        name: "تيك توك",
+        icons: [
+          { cls: "fab fa-tiktok", bg: "#111827" },
+          { cls: "fas fa-coins", bg: "#ec4899" }
+        ],
+        services: [
+          {
+            name: "عملات تيك توك (TikTok Coins)",
+            idLabel: "اسم مستخدم تيك توك (@username)",
+            pkgs: [{ name: "350 عملة", usd: 4.5 }, { name: "700 عملة", usd: 8.8 }, { name: "1400 عملة", usd: 17.5 }, { name: "3500 عملة", usd: 43 }]
+          }
+        ]
+      },
+      {
+        id: "social",
+        name: "السوشيال ميديا",
+        icons: [
+          { cls: "fab fa-instagram", bg: "#e11d48" },
+          { cls: "fab fa-facebook-f", bg: "#1877f2" }
+        ],
+        services: [
+          {
+            name: "انستغرام (متابعين / تفاعل)",
+            idLabel: "رابط أو يوزر حساب انستغرام",
+            pkgs: [{ name: "1000 متابع", usd: 2.5 }, { name: "2500 متابع", usd: 5.5 }, { name: "5000 لايك", usd: 2 }]
+          },
+          {
+            name: "فيسبوك (متابعين / مشاهدات)",
+            idLabel: "رابط الصفحة أو المنشور",
+            pkgs: [{ name: "1000 متابع صفحة", usd: 3 }, { name: "10000 مشاهدة فيديو", usd: 2 }]
+          },
+          {
+            name: "سناب شات / يوتيوب",
+            idLabel: "رابط الحساب أو القناة",
+            pkgs: [{ name: "باقة دعم 5$", usd: 5 }, { name: "باقة دعم 10$", usd: 10 }]
+          }
+        ]
+      },
+      {
+        id: "tv",
+        name: "التلفزيون TV",
+        icons: [
+          { cls: "fas fa-tv", bg: "#dc2626" },
+          { cls: "fas fa-film", bg: "#0284c7" }
+        ],
+        services: [
+          {
+            name: "Netflix (نتفليكس)",
+            idLabel: "البريد الإلكتروني أو رقم واتساب",
+            pkgs: [{ name: "اشتراك شهر (ملف خاص)", usd: 3.5 }, { name: "اشتراك 3 أشهر", usd: 10 }]
+          },
+          {
+            name: "شاهد VIP / OSN",
+            idLabel: "رقم الجوال أو البريد",
+            pkgs: [{ name: "اشتراك شهر", usd: 4 }, { name: "اشتراك 3 أشهر", usd: 11 }]
+          }
+        ]
+      },
+      {
+        id: "ai",
+        name: "قسم AI",
+        icons: [
+          { cls: "fas fa-robot", bg: "#7c3aed" },
+          { cls: "fas fa-sparkles", bg: "#06b6d4" }
+        ],
+        services: [
+          {
+            name: "ChatGPT Plus",
+            idLabel: "البريد الإلكتروني لحساب OpenAI",
+            pkgs: [{ name: "اشتراك شهر", usd: 21 }, { name: "حساب جاهز شهر", usd: 23 }]
+          },
+          {
+            name: "Gemini Advanced / AI Tools",
+            idLabel: "حساب Google (@gmail.com)",
+            pkgs: [{ name: "اشتراك شهر", usd: 12 }, { name: "باقة أدوات AI شهر", usd: 7 }]
+          }
+        ]
+      },
+      {
+        id: "verify",
+        name: "توثيق",
+        icons: [
+          { cls: "fas fa-check-circle", bg: "#2563eb" },
+          { cls: "fab fa-x-twitter", bg: "#0f172a" }
+        ],
+        services: [
+          {
+            name: "توثيق إنستغرام / فيسبوك (Meta)",
+            idLabel: "رابط الحساب المراد توثيقه",
+            pkgs: [{ name: "توثيق شهر", usd: 14 }, { name: "توثيق 3 أشهر", usd: 40 }]
+          },
+          {
+            name: "توثيق منصة X",
+            idLabel: "اسم المستخدم في منصة X (@)",
+            pkgs: [{ name: "توثيق شهر", usd: 10 }, { name: "توثيق سنوي", usd: 95 }]
+          }
+        ]
+      },
+      {
+        id: "games_cards",
+        name: "ألعاب وبطاقات",
+        icons: [
+          { cls: "fas fa-gamepad", bg: "#9333ea" },
+          { cls: "fab fa-google-play", bg: "#059669" }
+        ],
+        services: [
+          {
+            name: "يلا لودو / روبلوكس / كود",
+            idLabel: "ID أو اسم المستخدم",
+            pkgs: [{ name: "باقة 5$", usd: 5 }, { name: "باقة 10$", usd: 10 }, { name: "باقة 25$", usd: 25 }]
+          },
+          {
+            name: "بطاقات جوجل بلاي / آيتونز",
+            idLabel: "الواتساب أو البريد لاستلام الكود",
+            pkgs: [{ name: "بطاقة 10$", usd: 10.5 }, { name: "بطاقة 25$", usd: 26 }]
+          }
+        ]
+      }
+    ];
+
+    function saveData() {
+      localStorage.setItem("raad_v3_cfg", JSON.stringify(cfg));
+      localStorage.setItem("raad_v3_users", JSON.stringify(users));
+      localStorage.setItem("raad_v3_orders", JSON.stringify(orders));
+      localStorage.setItem("raad_v3_deposits", JSON.stringify(deposits));
+      if (curUserId) localStorage.setItem("raad_v3_user", curUserId);
+      else localStorage.removeItem("raad_v3_user");
+    }
+
+    function me() { return users.find(u => u.id === curUserId) || null; }
+
+    function fmt(usd) {
+      if (currency === "USD") return `${Number(usd).toFixed(2)} $`;
+      return `${Math.round(usd * cfg.rate).toLocaleString("en-US")} ل.س`;
+    }
+
+    function toggleCurrency() {
+      currency = currency === "USD" ? "SYP" : "USD";
+      document.getElementById("currBtn").textContent = currency === "USD" ? "$ USD" : "ل.س SYP";
+      refreshAll();
+      if (curService) renderModalPkgs();
+    }
+
+    function toggleDrawer(o) { document.getElementById("drawer").classList.toggle("open", o); }
+
+    function switchTab(t) {
+      document.querySelectorAll(".page-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + t).classList.add("active");
+      const nb = document.getElementById("nav-" + t);
+      if (nb) nb.classList.add("active");
+      document.getElementById("topStoreBlock").style.display = t === "home" ? "block" : "none";
+      refreshAll();
+    }
+
+    function renderDepartments() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("departmentsGrid");
+      grid.innerHTML = "";
+
+      const list = departments.filter(d =>
+        d.name.toLowerCase().includes(q) ||
+        d.services.some(s => s.name.toLowerCase().includes(q))
+      );
+
+      list.forEach(d => {
+        const card = document.createElement("div");
+        card.className = "dept-card";
+        card.onclick = () => openDeptModal(d);
+        card.innerHTML = `
+          <div class="dual-icons">
+            ${d.icons.map(ic => `<div class="app-badge" style="background:${ic.bg}"><i class="${ic.cls}"></i></div>`).join("")}
+          </div>
+          <h4>${d.name}</h4>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openDeptModal(dept) {
+      curDept = dept;
+      document.getElementById("mTitle").textContent = dept.name;
+      document.getElementById("mSub").textContent = "رعد ستور — متجر رقمي";
+      const sel = document.getElementById("mServiceSelect");
+      sel.innerHTML = "";
+      dept.services.forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = s.name;
+        sel.appendChild(opt);
+      });
+      document.getElementById("mPlayerId").value = "";
+      onServiceChange();
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function onServiceChange() {
+      const idx = parseInt(document.getElementById("mServiceSelect").value || 0, 10);
+      curService = curDept.services[idx];
+      curPkg = curService.pkgs[0];
+      document.getElementById("mIdLabel").textContent = curService.idLabel + ":";
+      renderModalPkgs();
+    }
+
+    function renderModalPkgs() {
+      const grid = document.getElementById("mPkgGrid");
+      grid.innerHTML = "";
+      curService.pkgs.forEach(p => {
+        const box = document.createElement("div");
+        box.className = `pkg-box ${curPkg === p ? "active" : ""}`;
+        box.onclick = () => { curPkg = p; renderModalPkgs(); };
+        box.innerHTML = `<strong>${p.name}</strong><span>${fmt(p.usd)}</span>`;
+        grid.appendChild(box);
+      });
+    }
+
+    function closeModal() { document.getElementById("orderModal").classList.remove("open"); }
+
+    function createOrder(mode) {
+      const pid = document.getElementById("mPlayerId").value.trim();
+      const pay = document.getElementById("mPayMethod").value;
+      const u = me();
+
+      if (!pid) { alert("يرجى إدخال معرف الشحن / ID أولاً!"); return; }
+
+      if (mode === "site") {
+        if (!u) {
+          alert("سجّل الدخول أولاً لإرسال الطلب على الموقع.");
+          closeModal();
+          switchTab("account");
+          return;
+        }
+        if (pay === "wallet") {
+          if (u.balance < curPkg.usd) {
+            alert("رصيد محفظتك غير كافٍ! قم بتعبئتها أولاً أو اختر شام كاش.");
+            return;
+          }
+          u.balance = Number((u.balance - curPkg.usd).toFixed(2));
+        }
+        const ord = {
+          id: "RD-" + Math.floor(100000 + Math.random() * 900000),
+          userId: u.id,
+          userEmail: u.email,
+          dept: curDept.name,
+          service: curService.name,
+          pkg: curPkg.name,
+          usd: curPkg.usd,
+          playerId: pid,
+          pay: pay === "wallet" ? "المحفظة الداخلية" : "شام كاش",
+          status: "wait",
+          date: new Date().toLocaleString("ar-SY")
+        };
+        orders.unshift(ord);
+        saveData();
+        closeModal();
+        alert("تم تسجيل طلبك على الموقع بنجاح! رقم الطلب: " + ord.id);
+        switchTab("orders");
+      } else {
+        let msg = `🔥 *طلب جديد - رعد ستور (متجر رقمي)* 🔥\n`;
+        msg += `📂 *القسم:* ${curDept.name}\n`;
+        msg += `🎮 *الخدمة:* ${curService.name}\n`;
+        msg += `💎 *الباقة:* ${curPkg.name}\n`;
+        msg += `💰 *السعر:* ${fmt(curPkg.usd)}\n`;
+        msg += `🆔 *الآيدي / الحساب:* ${pid}\n`;
+        msg += `💳 *الدفع:* ${pay === "wallet" ? "المحفظة الداخلية" : "شام كاش"}\n`;
+        if (u) msg += `👤 *حساب العميل:* ${u.email}\n`;
+        window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+      }
+    }
+
+    function copySham() {
+      if (navigator.clipboard) navigator.clipboard.writeText(cfg.shamcash);
+      alert("تم نسخ محفظة شام كاش:\n" + cfg.shamcash);
+    }
+
+    function addDepositRequest() {
+      const u = me();
+      if (!u) { alert("سجّل الدخول أولاً لتعبئة محفظتك!"); switchTab("account"); return; }
+      const amt = parseFloat(document.getElementById("depAmt").value);
+      const ref = document.getElementById("depRef").value.trim();
+      if (!amt || amt <= 0 || !ref) { alert("أدخل المبلغ ورقم التحويل!"); return; }
+      deposits.unshift({
+        id: "DP-" + Math.floor(10000 + Math.random() * 90000),
+        userId: u.id,
+        userEmail: u.email,
+        amt,
+        ref,
+        status: "wait",
+        date: new Date().toLocaleString("ar-SY")
+      });
+      saveData();
+      document.getElementById("depAmt").value = "";
+      document.getElementById("depRef").value = "";
+      refreshAll();
+      alert("تم إرسال طلب تعبئة المحفظة، سيتم مراجعته وإضافة الرصيد.");
+    }
+
+    function toggleAuthMode() {
+      isReg = !isReg;
+      document.getElementById("regNameBox").style.display = isReg ? "block" : "none";
+      document.getElementById("regPhoneBox").style.display = isReg ? "block" : "none";
+      document.getElementById("authBtn").textContent = isReg ? "إنشاء حساب جديد" : "تسجيل الدخول";
+      document.getElementById("authSwitchLink").textContent = isReg ? "لديك حساب؟ تسجيل الدخول" : "إنشاء حساب جديد";
+    }
+
+    function submitAuth() {
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value.trim();
+      if (!email || !pass) { alert("أدخل البريد الإلكتروني وكلمة السر!"); return; }
+      if (isReg) {
+        const name = document.getElementById("regName").value.trim() || "عميل رعد ستور";
+        const phone = document.getElementById("regPhone").value.trim() || "غير محدد";
+        if (users.some(x => x.email === email)) { alert("البريد مسجل مسبقاً!"); return; }
+        const nu = { id: "U-" + Date.now(), name, email, phone, pass, balance: 0, role: "user", provider: "email" };
+        users.push(nu);
+        curUserId = nu.id;
+        saveData();
+        refreshAll();
+      } else {
+        const found = users.find(x => x.email === email && x.pass === pass);
+        if (!found) { alert("بيانات الدخول غير صحيحة!"); return; }
+        curUserId = found.id;
+        saveData();
+        refreshAll();
+      }
+    }
+
+    function loginGoogle() {
+      if (fbEnabled) {
+        fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(res => {
+          const g = res.user;
+          let u = users.find(x => x.email === g.email);
+          if (!u) {
+            u = { id: g.uid, name: g.displayName || "حساب Google", email: g.email, phone: "Google", pass: "(Google)", balance: 0, role: "user", provider: "google" };
+            users.push(u);
+          }
+          curUserId = u.id;
+          saveData();
+          refreshAll();
+        }).catch(e => alert(e.message));
+      } else {
+        const email = prompt("أدخل بريد حساب Google الخاص بك:");
+        if (!email || !email.includes("@")) return;
+        let u = users.find(x => x.email === email.toLowerCase());
+        if (!u) {
+          const name = prompt("أدخل اسمك:") || email.split("@")[0];
+          u = { id: "G-" + Date.now(), name, email: email.toLowerCase(), phone: "حساب جوجل", pass: "(Google)", balance: 0, role: "user", provider: "google" };
+          users.push(u);
+        }
+        curUserId = u.id;
+        saveData();
+        refreshAll();
+      }
+    }
+
+    function logoutUser() { curUserId = null; saveData(); refreshAll(); }
+
+    function openAdminPrompt() {
+      const u = me();
+      if (u && u.role === "admin") { switchTab("admin"); return; }
+      const code = prompt("أدخل كلمة سر الإدارة (الافتراضية: 123456):");
+      if (code === "123456") { curUserId = "admin"; saveData(); switchTab("admin"); }
+      else if (code !== null) alert("كلمة السر خاطئة!");
+    }
+
+    function openAdminTab(sub, btn) {
+      ["users", "orders", "deposits", "settings"].forEach(s => {
+        document.getElementById("adm-" + s).style.display = s === sub ? "block" : "none";
+      });
+      document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      document.getElementById("adm-users").innerHTML = users.map(u => `
+        <div class="list-item">
+          <div class="list-head"><span>👤 ${u.name} (${u.provider})</span><span style="color:var(--primary);">${u.balance.toFixed(2)} $</span></div>
+          <div>📧 ${u.email} | 📞 ${u.phone}</div>
+          <div>🔑 كلمة السر: <code>${u.pass}</code></div>
+          <div style="display:flex; gap:6px; margin-top:7px;">
+            <button class="btn btn-primary btn-sm" onclick="modBal('${u.id}',1)">+ إضافة رصيد</button>
+            <button class="btn btn-danger btn-sm" onclick="modBal('${u.id}',-1)">- خصم رصيد</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("adm-orders").innerHTML = orders.length ? orders.map(o => `
+        <div class="list-item">
+          <div class="list-head"><span>${o.service} - ${o.pkg}</span><span class="badge ${o.status==='done'?'b-done':o.status==='rej'?'b-rej':'b-wait'}">${o.status==='done'?'مكتمل':o.status==='rej'?'مرفوض':'انتظار'}</span></div>
+          <div>🆔 ${o.playerId} | 💰 ${o.usd}$ (${o.pay})</div>
+          <div>👤 ${o.userEmail} | 🕒 ${o.date}</div>
+          ${o.status==="wait"?`<div style="display:flex; gap:6px; margin-top:7px;"><button class="btn btn-wa btn-sm" onclick="setOrd('${o.id}','done')">إتمام</button><button class="btn btn-danger btn-sm" onclick="setOrd('${o.id}','rej')">رفض</button></div>`:""}
+        </div>
+      `).join("") : "<div class='panel' style='text-align:center; color:var(--muted);'>لا توجد طلبات.</div>";
+
+      document.getElementById("adm-deposits").innerHTML = deposits.length ? deposits.map(d => `
+        <div class="list-item">
+          <div class="list-head"><span>💳 ${d.amt} $</span><span class="badge ${d.status==='done'?'b-done':d.status==='rej'?'b-rej':'b-wait'}">${d.status==='done'?'مقبول':d.status==='rej'?'مرفوض':'انتظار'}</span></div>
+          <div>👤 ${d.userEmail} | 🧾 ${d.ref}</div>
+          ${d.status==="wait"?`<div style="display:flex; gap:6px; margin-top:7px;"><button class="btn btn-wa btn-sm" onclick="setDep('${d.id}','done')">قبول</button><button class="btn btn-danger btn-sm" onclick="setDep('${d.id}','rej')">رفض</button></div>`:""}
+        </div>
+      `).join("") : "<div class='panel' style='text-align:center; color:var(--muted);'>لا توجد طلبات تعبئة.</div>";
+
+      document.getElementById("cfgRate").value = cfg.rate;
+      document.getElementById("cfgWa").value = cfg.whatsapp;
+      document.getElementById("cfgSham").value = cfg.shamcash;
+    }
+
+    function modBal(uid, dir) {
+      const v = parseFloat(prompt("أدخل المبلغ ($):"));
+      if (!v || v <= 0) return;
+      const u = users.find(x => x.id === uid);
+      if (u) { u.balance = Math.max(0, Number((u.balance + dir * v).toFixed(2))); saveData(); refreshAll(); renderAdmin(); }
+    }
+
+    function setOrd(oid, st) {
+      const o = orders.find(x => x.id === oid);
+      if (!o) return;
+      o.status = st;
+      if (st === "rej" && o.pay === "المحفظة الداخلية") {
+        const u = users.find(x => x.id === o.userId);
+        if (u) u.balance = Number((u.balance + o.usd).toFixed(2));
+      }
+      saveData(); refreshAll(); renderAdmin();
+    }
+
+    function setDep(did, st) {
+      const d = deposits.find(x => x.id === did);
+      if (!d) return;
+      d.status = st;
+      if (st === "done") {
+        const u = users.find(x => x.id === d.userId);
+        if (u) u.balance = Number((u.balance + d.amt).toFixed(2));
+      }
+      saveData(); refreshAll(); renderAdmin();
+    }
+
+    function saveCfg() {
+      cfg.rate = parseFloat(document.getElementById("cfgRate").value) || 13500;
+      cfg.whatsapp = document.getElementById("cfgWa").value.trim() || "966536196472";
+      cfg.shamcash = document.getElementById("cfgSham").value.trim() || DEF_CFG.shamcash;
+      saveData(); refreshAll(); alert("تم حفظ الإعدادات!");
+    }
+
+    function refreshAll() {
+      const u = me();
+      const bal = u ? u.balance : 0;
+      document.getElementById("headerBal").textContent = fmt(bal);
+      document.getElementById("walletBalMain").textContent = fmt(bal);
+      document.getElementById("walletBalSyp").textContent = `${Math.round(bal * cfg.rate).toLocaleString("en-US")} ل.س`;
+      document.getElementById("shamCodeText").textContent = cfg.shamcash;
+      document.getElementById("waFloat").href = `https://wa.me/${cfg.whatsapp}`;
+
+      document.getElementById("authCard").style.display = u ? "none" : "block";
+      document.getElementById("profCard").style.display = u ? "block" : "none";
+      if (u) {
+        document.getElementById("pName").textContent = u.name;
+        document.getElementById("pEmail").textContent = u.email;
+        document.getElementById("pPhone").textContent = u.phone;
+        document.getElementById("adminPanelBtn").style.display = u.role === "admin" ? "flex" : "none";
+      }
+
+      const myO = u ? orders.filter(x => x.userId === u.id) : [];
+      document.getElementById("myOrdersList").innerHTML = myO.length ? myO.map(o => `
+        <div class="list-item">
+          <div class="list-head"><span>${o.service} (${o.pkg})</span><span class="badge ${o.status==='done'?'b-done':o.status==='rej'?'b-rej':'b-wait'}">${o.status==='done'?'مكتمل':o.status==='rej'?'مرفوض':'انتظار'}</span></div>
+          <div>🆔 ${o.playerId} | 💰 ${fmt(o.usd)}</div>
+          <div style="color:var(--muted); font-size:0.75rem;">${o.id} • ${o.date}</div>
+        </div>
+      `).join("") : "<div class='panel' style='text-align:center; color:var(--muted);'>لا توجد طلبات حالياً.</div>";
+
+      const myD = u ? deposits.filter(x => x.userId === u.id) : [];
+      document.getElementById("myDepositsList").innerHTML = myD.length ? myD.map(d => `
+        <div class="list-item">
+          <div class="list-head"><span>تعبئة ${d.amt} $</span><span class="badge ${d.status==='done'?'b-done':d.status==='rej'?'b-rej':'b-wait'}">${d.status==='done'?'مقبول':d.status==='rej'?'مرفوض':'انتظار'}</span></div>
+          <div>المرجع: ${d.ref} • ${d.date}</div>
+        </div>
+      `).join("") : "<div class='panel' style='text-align:center; color:var(--muted);'>لا توجد عمليات تعبئة.</div>";
+
+      if (document.getElementById("tab-admin").classList.contains("active")) renderAdmin();
+    }
+
+    renderDepartments();
+    refreshAll();
+  </script>
+</body>
+</html>
